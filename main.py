@@ -32,22 +32,38 @@ def output_dirs():
     return unique
 
 
+def check_picture(path):
+    """Refuse to ship anything that is not a PNG inside the size limit."""
+    if not os.path.isfile(path):
+        return "entry.png is missing next to main.py"
+    if os.path.getsize(path) > 1024 * 1024:
+        return "entry.png is over the 1 MiB limit"
+    with open(path, "rb") as handle:
+        if handle.read(8) != b"\x89PNG\r\n\x1a\n":
+            return "entry.png does not start with a PNG header"
+    return None
+
+
 def main():
     src = source_path()
-    if not os.path.isfile(src):
-        print("entry.png is missing next to main.py", file=sys.stderr)
+    problem = check_picture(src)
+    if problem:
+        print(problem, file=sys.stderr)
         return 1
-    written = 0
+    written = []
     for folder in output_dirs():
         try:
             os.makedirs(folder, exist_ok=True)
-            shutil.copyfile(src, os.path.join(folder, "entry.png"))
-            written += 1
+            target = os.path.join(folder, "entry.png")
+            shutil.copyfile(src, target)
+            written.append(target)
         except OSError:
             continue
-    if written == 0:
-        print("could not write entry.png anywhere", file=sys.stderr)
+    if not written:
+        print("could not write entry.png to any output folder", file=sys.stderr)
         return 1
+    for target in written:
+        print("wrote", target)
     return 0
 
 
