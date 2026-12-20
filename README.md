@@ -1,11 +1,12 @@
 # Santa's reindeer caught napping
 
-One wordless picture for a make.fun bounty. The reindeer was meant
-to be harnessed and ready. Instead it is fast asleep on its back in
-the sleigh, legs in the air, head flopped over the side, harness
-half on with the loose straps trailing in the snow. Santa stands
-beside the loaded sleigh with his arms crossed, pocket watch out,
-tapping one boot.
+One wordless picture for a make.fun bounty. The reindeer overslept,
+so Santa is doing its job. He is harnessed up with bells on,
+leaning into the ropes and hauling the loaded sleigh through the
+snow himself. The reindeer is fast asleep in the sleigh like a
+passenger, head on a pillow, tongue out, one harness strap half
+on with the loose buckle dangling. It even has Santa's spare hat
+on its rump. The alarm clock sits in the snow, ignored.
 
 Bounty: [One Image: Santa's Reindeer Caught Napping on the Job](https://make.fun/bounty/u-gemsen-one-image-santa-s-reindeer-caught-napping-on-b6bf37df)
 
