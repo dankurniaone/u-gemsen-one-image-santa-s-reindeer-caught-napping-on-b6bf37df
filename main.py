@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """Write the finished picture where the judge reads it.
 
-The picture ships in this repo as entry.png. This script only copies it,
-using the standard library, so it runs the same in the grader sandbox.
+The picture ships in this repo as entry.png: a reindeer asleep on
+its back in Santa's sleigh, harness half on, while Santa waits with
+his arms crossed. This script only copies the file, using the
+standard library, so it runs the same in the grader sandbox.
 """
 
 import os
 import shutil
+import struct
 import sys
+
+MAX_BYTES = 1024 * 1024  # the bounty's 1 MiB gate
+MAX_SIDE = 1024  # the bounty's 1024 by 1024 pixel gate
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 
 def source_path():
@@ -36,11 +43,21 @@ def check_picture(path):
     """Refuse to ship anything that is not a PNG inside the size limit."""
     if not os.path.isfile(path):
         return "entry.png is missing next to main.py"
-    if os.path.getsize(path) > 1024 * 1024:
+    if os.path.getsize(path) > MAX_BYTES:
         return "entry.png is over the 1 MiB limit"
     with open(path, "rb") as handle:
-        if handle.read(8) != b"\x89PNG\r\n\x1a\n":
-            return "entry.png does not start with a PNG header"
+        header = handle.read(24)
+    if header[: len(PNG_MAGIC)] != PNG_MAGIC:
+        return "entry.png does not start with a PNG header"
+    # The IHDR chunk follows the magic: width and height are the two
+    # big-endian 32-bit integers at bytes 16 to 24.
+    width, height = struct.unpack(">II", header[16:24])
+    if width > MAX_SIDE or height > MAX_SIDE:
+        return "entry.png is %dx%d, over the %d pixel gate" % (
+            width,
+            height,
+            MAX_SIDE,
+        )
     return None
 
 

@@ -1,8 +1,11 @@
 # Santa's reindeer caught napping
 
-One wordless picture for a make.fun bounty. The alarm went off at
-twenty past six. The reindeer slept through it anyway, nose resting
-on the clock handle.
+One wordless picture for a make.fun bounty. The reindeer was meant
+to be harnessed and ready. Instead it is fast asleep on its back in
+the sleigh, legs in the air, head flopped over the side, harness
+half on with the loose straps trailing in the snow. Santa stands
+beside the loaded sleigh with his arms crossed, pocket watch out,
+tapping one boot.
 
 Bounty: [One Image: Santa's Reindeer Caught Napping on the Job](https://make.fun/bounty/u-gemsen-one-image-santa-s-reindeer-caught-napping-on-b6bf37df)
 
@@ -21,17 +24,12 @@ Run it with:
 python3 main.py
 ```
 
-The picture is checked by eye and sized to fit the bounty limits
-before it ships in this repo.
+The picture is checked by eye, including at thumbnail size, and
+sized to fit the bounty limits before it ships in this repo.
 
-## Picture sources
+## Picture source
 
-`entry.png` is a photo composite made from two freely licensed
-photos on Wikimedia Commons, cropped and graded to a blue night:
-
-- Reindeer in snow: "Tired reindeer (explored)" by E L from
-  Western-Finland, CC BY 2.0.
-  https://commons.wikimedia.org/wiki/File:Tired_reindeer_(explored)_-_Flickr_-_eba5684.jpg
-- Red alarm clock: "Red Clock" by Wilfredo Rodriguez (Wilfredor),
-  CC0.
-  https://commons.wikimedia.org/wiki/File:Red_Clock.jpg
+`entry.png` is an original illustration drawn for this bounty with
+Python and Pillow at twice the final size, then downscaled. It is
+not a photograph and not a photo composite. No third-party images
+are used, so there are no external licenses to list.
